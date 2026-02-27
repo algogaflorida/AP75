@@ -18,8 +18,9 @@ class ProductoController {
             $id = uniqid(); 
             $nombre = $_POST['nombre'];
             $precio = $_POST['precio'];
+            $electrica = $_POST['electrica'];
 
-            $producto = new Producto($id, $nombre, $precio);
+            $producto = new Bici($id, $nombre, $precio, $electrica);
             $this->gestor->agregar($producto);
 
             header("Location: index.php");
@@ -39,7 +40,7 @@ class ProductoController {
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->gestor->actualizar($id, $_POST['nombre'], $_POST['precio']);
+            $this->gestor->actualizar($id, $_POST['nombre'], $_POST['precio'], $_POST['electrica']);
             header("Location: index.php");
             exit;
         }

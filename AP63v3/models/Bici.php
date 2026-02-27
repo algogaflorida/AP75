@@ -10,11 +10,7 @@ class Bici extends Producto{
 
     public function getElectrica()
     {
-        if ($this->electrica==0){
-            return "Muscular";
-        }else{
-            return "Eléctrica";
-        }
+        return $this->electrica;
         
     }
 

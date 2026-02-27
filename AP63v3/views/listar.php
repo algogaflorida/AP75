@@ -13,6 +13,8 @@
             <th>ID</th>
             <th>Nombre</th>
             <th>Precio</th>
+            <th>Eléctrica</th>
+
             <th>Acciones</th>
         </tr>
 
@@ -21,6 +23,7 @@
             <td><?= $p->getId() ?></td>
             <td><?= $p->getNombre() ?></td>
             <td><?= $p->getPrecio() ?></td>
+            <td><?= ($p->getElectrica() == 0) ? "Muscular" : "Eléctrica"; ?></td>
             <td>
                 <a href="index.php?accion=editar&id=<?= $p->getId() ?>">Editar</a>
                 |

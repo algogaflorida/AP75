@@ -13,6 +13,12 @@
         Precio:<br>
         <input type="number" step="1" name="precio" value="<?= $producto->getPrecio() ?>" required><br><br>
 
+        Eléctrica:<br>
+        <select type="number" step="1" name="electrica" value="<?= $producto->getElectrica() ?>"required>
+            <option value=0>Muscular</option>
+            <option value=1>Eléctrica</option>
+        </select><br><br>
+
         <button type="submit">Actualizar</button>
     </form>
 

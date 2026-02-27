@@ -1,7 +1,8 @@
 <?php
 require_once "autoload.php";
 session_start();
-$gestor = new GestorPDO();
+
+$gestor=new GestorPDO();
 $controller = new ProductoController($gestor);
 
 $accion = $_GET['accion'] ?? 'index';

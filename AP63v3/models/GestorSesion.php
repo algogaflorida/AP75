@@ -8,7 +8,7 @@ class GestorProducto {
         }
     }
 
-    public function agregar(Producto $p) {
+    public function agregar(Bici $p) {
         $_SESSION['productos'][] = $p;
     }
 
@@ -23,11 +23,13 @@ class GestorProducto {
         return null;
     }
 
-    public function actualizar($id, $nombre, $precio) {
+    public function actualizar($id, $nombre, $precio, $electrica) {
         foreach ($_SESSION['productos'] as $i => $p) {
             if ($p->getId() == $id) {
                 $p->setNombre($nombre);
                 $p->setPrecio($precio);
+                $p->setElectrica($electrica);
+
                 return true;
             }
         }
