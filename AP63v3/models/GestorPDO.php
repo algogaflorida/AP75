@@ -16,7 +16,7 @@ class GestorPDO extends Connection{
     }
 
     public function eliminar() {
-        $query = 'DELETE FROM bici WHERE id = ' .  $this->getId();
+        $query = 'DELETE * FROM bici WHERE id = ' .  $this->getId();
         $stmt = $this->conn->query($query);
         return $listado;
     }
