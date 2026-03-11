@@ -5,7 +5,7 @@ class Producto {
     private $nombre;
     private $precio;
 
-    public function __construct($id, $nombre, $precio) {
+    public function __construct($nombre, $precio, $id) {
         $this->id = $id;
         $this->nombre = $nombre;
         $this->precio = $precio;

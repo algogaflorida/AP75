@@ -14,15 +14,13 @@ class ProductoController {
     }
 
     public function crear() {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $id = uniqid(); 
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
             $nombre = $_POST['nombre'];
             $precio = $_POST['precio'];
             $electrica = $_POST['electrica'];
 
-            $producto = new Bici($id, $nombre, $precio, $electrica);
+            $producto = new Bici($nombre, $precio, $electrica);            
             $this->gestor->agregar($producto);
-
             header("Location: index.php");
             exit;
         }
@@ -40,7 +38,10 @@ class ProductoController {
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->gestor->actualizar($id, $_POST['nombre'], $_POST['precio'], $_POST['electrica']);
+            $producto->setNombre($_POST['nombre']);
+            $producto->setPrecio($_POST['precio']); 
+            $producto->setElectrica($_POST['electrica']);
+            $this->gestor->actualizar($producto);
             header("Location: index.php");
             exit;
         }

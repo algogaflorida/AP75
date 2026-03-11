@@ -1,7 +1,7 @@
 <?php
 class Connection {
     protected $conn;
-    private $configFile = "conf.json";
+    private $configFile = __DIR__ . "/../conf.json";
 
     public function __construct(){
         $this->makeConnection();
